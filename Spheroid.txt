@@ -1,0 +1,30 @@
+// Get the list of all open images
+list = getList("image.titles");
+
+// Loop through each image
+for (i = 0; i < list.length; i++) {
+    selectImage(list[i]); // Select the image
+    
+    setAutoThreshold("Default dark no-reset");
+    run("Invert");
+    run("Make Binary");
+	run("Analyze Particles...", "size=1000-Infinity display add");
+
+    // Get the image name
+	imageName = getTitle();
+
+// Check if there are results
+if (nResults > 0) {
+    rowIndex = nResults - 1;  // Get the latest row index (last measured row)
+    
+    // Add a new column for the image name
+    setResult("Image Name", rowIndex, imageName);  // Creates a new column and sets the image name for this row
+
+    // Update the Results table to reflect the changes
+    updateResults();
+} else {
+    print("No results found in the Results window.");
+    
+}
+    
+}
